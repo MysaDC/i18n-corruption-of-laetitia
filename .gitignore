@@ -1,0 +1,35 @@
+# Only publish the translation project. Game files and local builds stay untracked.
+/*
+!/.gitignore
+!/.ignore
+!/.gitattributes
+!/LICENSE
+!/README.md
+!/Localization/
+/Localization/*
+!/Localization/*.py
+!/Localization/*.rb
+!/Localization/zh/
+/Localization/zh/*
+!/Localization/zh/*.txt
+
+# Private inputs, build outputs, saved games and test data
+.local/
+__pycache__/
+*.pyc
+*.rpyc
+*.rpa
+*.save
+*.rvdata2
+*.swf
+*.zip
+*.bundle
+*.exe
+*.dll
+*.utoc
+*.ucas
+*.pak
+*.log
+*.bak
+*.tmp
+*.incoming

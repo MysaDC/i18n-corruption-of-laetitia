@@ -1,0 +1,80 @@
+《莱蒂西娅的堕落》制作人员
+
+游戏制作
+Motenai Moyjo (Kayako/Rin)
+
+美术
+ND：剧情插画
+Allusion：角色头像
+Wispy Vee：魔物娘插画
+Celianna：地图图块
+Lunarea：地图图块
+Maru：远景图块
+Enterbrain：地图图块、战斗背景、标准菜单
+Holder：战斗图
+Tsarcube：软泥娘行走图
+Justin Callaghan：字体
+Moghunter：战斗界面
+Titled：蝎娘战斗图
+Ryvrdrgn14：静态剧情插画、战斗精灵图
+Tsarmina：同人画
+Kogako/Rin：图像编辑、部分图块、魔物娘战斗图
+Soruve：机器人
+Halt 77：狼的静态战斗图
+
+脚本
+Mrtrivel/Glasses：变量商店
+Victor：光照、动态战斗
+Yanfly：消息系统
+Galv：称号、物品互动等系统
+Tsukihime：商店、事件解释器
+FenixFyreX：地图景深
+fyzzo：改良命名界面
+Raizen：多选项
+Titled：错误修复
+Ru/???Ru：音量控制
+Elemental Crysis
+Kal
+Moghunter：战斗界面等
+NS
+Eshra：战棋系统
+Szyu：制作系统
+TheoAllen：环境音系统
+Shad3：区域检测
+Gamesfreak13563：状态保留
+Rikifive：隐藏技能类别、制作人员画面
+
+音乐与音效
+Jeremiah "McTricky" George
+  《False Benevolence》《Attack On The Fiends》《Hearts of Sin》
+  战斗曲 1：《Eyes of the Plight》
+  战斗曲 7：《No quarter》
+  首领战：《The Skies Within Grasp》
+  莉莉安主题曲：《Hardened Muse》
+Gorlami
+  回忆主题曲：《All That I Remember》
+  最终战：《Defiance》
+Scythuz
+  野外音乐：《Field-World Map》
+  盖娅主题曲：《Serenity of Caduceus》
+Moghunter：角色配音
+Darren Curtis/DesperateMeasurez
+  玛蕾娜主题曲：《The resistance》
+  《Labyrinth Of Lost Dreams》
+Namco Tales Studio：角色配音
+Blodeuyn/Kairi Sawler
+  《Windsol fields》《Bloomed Dawn》《Pacing Mind》《Angel's Breath》
+JStewartMusic/Jonnie91
+  《Music Mangler》
+  标题画面：《Am I really gone?》
+Jacob Kenyon：恶魔营地《Emperor's glory》
+Eric Matyas：深渊《Kingdom of Lost Dreams》
+AK A：片尾曲《Boss Death》
+
+游戏测试
+Paradox Jester、Ryvrdrgn14、CreamyFlames、Titled、Allusion
+HeartfeltCurse、SpookyMothMan、Anthares、USS Iowa、Drassray
+Capitalism-chan、Nirwanda、vDreamerV、HawkZombie
+
+特别感谢以下赞助者
+Knighterius、Unity Lilyblue、Titled、Arthur、Bradley
