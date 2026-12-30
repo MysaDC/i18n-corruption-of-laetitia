@@ -1,0 +1,67 @@
+name: 发布简中补丁
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: 构建并校验补丁
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PYTHONUTF8: '1'
+        run: |
+          set -euo pipefail
+          mkdir dist
+          # The maintainer stages the original builder's output (never the game)
+          # on a draft named patch-input, targeting the exact source commit.
+          gh api --paginate "repos/$GITHUB_REPOSITORY/releases?per_page=100" \
+            | jq -se 'add | map(select(.draft and .tag_name == "patch-input")) | if length == 1 then .[0] else error("Missing patch-input draft") end' > input.json
+          base=$(jq -er '.target_commitish' input.json)
+          [[ "$base" =~ ^[a-f0-9]{40}$ ]] || { echo 'Set the draft target to a commit SHA'; exit 1; }
+          git merge-base --is-ancestor "$base" HEAD
+          git diff --exit-code --quiet "$base" HEAD -- Localization/ || { echo 'Localization changed. Rebuild the input ZIP.'; exit 1; }
+          asset=$(jq -er '.assets[] | select(.name == "laetitia-input.zip" and .state == "uploaded") | .id' input.json)
+          [[ "$asset" =~ ^[0-9]+$ ]]
+          export INPUT_DIGEST
+          INPUT_DIGEST=$(jq -er --argjson id "$asset" '.assets[] | select(.id == $id) | .digest' input.json)
+          gh api -H 'Accept: application/octet-stream' "repos/$GITHUB_REPOSITORY/releases/assets/$asset" > input.zip
+          cat > dist/notes.md <<'NOTES'
+          适用于 Corruption of Laetitia 英文原版（RPG Maker VX Ace）。请自备原版，下载 Laetitia-zh-CN.zip。
+
+          退出游戏，先备份 Data、Credits、Game.ini 和存档。将补丁解压到 Game.exe 所在目录，合并同名文件夹，覆盖对应文件。请勿删除整个 Data 目录。旧档首次读取后建议另存新栏位。
+
+          还原时将原版备份合并回游戏目录。
+          NOTES
+          python .github/package.py
+
+      - name: 上传并校验 Release 附件
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          tag="zh-CN-$(date -u +%Y%m%d)-${GITHUB_RUN_NUMBER}"
+          cd dist
+          sha256sum *.zip > SHA256SUMS.txt
+          gh release create "$tag" *.zip SHA256SUMS.txt --draft --target "$GITHUB_SHA" \
+            --title "莱蒂西娅的堕落 简中补丁 · r${GITHUB_RUN_NUMBER}" --notes-file notes.md
+          gh release download "$tag" --dir verify
+          cmp SHA256SUMS.txt verify/SHA256SUMS.txt
+          (cd verify && sha256sum -c SHA256SUMS.txt)
+          gh release edit "$tag" --draft=false --latest
